@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+    <html lang="en" class="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Appexy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    </head>
+    
+
+    <body class="font-serif bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+        <section class="section-hero relative min-h-screen">
+            <!-- Overlay uses Tailwind utilities for light/dark control -->
+            <div class="absolute inset-0 bg-white/60 dark:bg-black/60 backdrop-blur-sm" aria-hidden="true"></div>
+
+        <div id="pageMain" class="relative z-10">
+            <header class="w-full">
+                <div class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-4 md:py-6">
+                    <div class="flex items-center gap-6">
+                        <button id="menuToggle" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+                            <!-- hamburger -->
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="text-gray-700 dark:text-gray-200"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+                        </button>
+                        <div class="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                            <span class="text-blue-600">A</span>PPEXY
+                        </div>
+                    </div>
+
+                    <nav class="hidden md:flex items-center space-x-6 text-sm">
+                        <a href="#" class="text-gray-600 dark:text-gray-300 border-b-2 border-transparent hover:border-blue-600 hover:text-blue-600">Home</a>
+                        <a href="#" class="text-gray-600 dark:text-gray-300">Features</a>
+                        <a href="#" class="text-gray-600 dark:text-gray-300">Screenshot</a>
+                        <a href="#" class="text-gray-600 dark:text-gray-300">Testimonial</a>
+                        <a href="#" class="text-gray-600 dark:text-gray-300">Pricing</a>
+                        <a href="#" class="text-gray-600 dark:text-gray-300">Contact Us</a>
+                    </nav>
+
+                    <div class="flex items-center gap-4 text-sm">
+                                                <!-- Dark mode toggle: button-based so we can implement markup-only visual state with Tailwind -->
+                                                <a id="themeToggle"  type="button" style="cursor: pointer;" class="theme-toggle"><span class="icon">🌙</span></a>
+
+                        <a href="#" class="text-gray-600 dark:text-gray-300 hidden md:inline">Login</a>
+                        <a href="#" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300">Sign Up</a>
+                    </div>
+                </div>
+
+                <!-- Mobile navigation -->
+                <div id="mobileNav" class="md:hidden hidden absolute right-6 top-full mt-2 w-56 bg-white dark:bg-gray-900 rounded-lg shadow-lg ring-1 ring-black ring-opacity-5" aria-hidden="true">
+                    <div class="flex flex-col p-3 space-y-1">
+                        <a href="#" class="px-3 py-2 rounded text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Home</a>
+                        <a href="#" class="px-3 py-2 rounded text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Features</a>
+                        <a href="#" class="px-3 py-2 rounded text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Screenshot</a>
+                        <a href="#" class="px-3 py-2 rounded text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Testimonial</a>
+                        <a href="#" class="px-3 py-2 rounded text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Pricing</a>
+                        <a href="#" class="px-3 py-2 rounded text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Contact Us</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Promo banner (non-intrusive, dismissible, remembers dismissal for 7 days) -->
+            <div id="promoBanner" class="hidden max-w-7xl mx-auto mt-4 px-4 py-3 rounded-md bg-blue-600 text-white shadow-sm flex items-center justify-between gap-4" role="region" aria-label="Promotional offer" aria-hidden="true">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l.518 1.59a1 1 0 00.95.69h1.68c.969 0 1.371 1.24.588 1.81l-1.36.988a1 1 0 00-.364 1.118l.518 1.59c.3.921-.755 1.688-1.54 1.118l-1.36-.988a1 1 0 00-1.175 0l-1.36.988c-.785.57-1.84-.197-1.54-1.118l.518-1.59a1 1 0 00-.364-1.118L2.33 7.017c-.783-.57-.38-1.81.588-1.81h1.68a1 1 0 00.95-.69l.518-1.59z"/></svg>
+                    <p class="text-sm">Get <strong class="font-semibold">20% off</strong> our annual plans — <a href="#pricing" id="promoCta" class="underline font-semibold text-white">Upgrade now</a></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="#pricing" class="hidden sm:inline-flex items-center gap-2 px-3 py-1 bg-white text-blue-600 rounded-md text-sm font-semibold">Upgrade</a>
+                    <button id="promoClose" class="text-white text-lg leading-none opacity-90 hover:opacity-100 focus:outline-none" aria-label="Dismiss offer">✕</button>
+                </div>
+            </div>
+
+        <div class="flex flex-col-reverse md:flex-row items-center justify-between px-6 md:px-20 py-16">
+            <div class="max-w-xl space-y-6">
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-gray-900 dark:text-white">
+                    Manage Your Activity
+                    <br>
+                    <span class="text-blue-600">With Appexy</span>
+                </h1>
+                <p class="text-base text-gray-600 dark:text-gray-300 max-w-xl">
+                    Maecenas tempus, tellus eget condimentum rhoncus quam semper libero
+                    sit amet adipiscing sem neque sed ipsum nam quam nunc blandit vel luctus
+                    pulvinar.
+                </p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300">Get Started Today</a>
+                    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800">Download App</a>
+                </div>
+            </div>
+                    
+
+        <div class="mt-10 md:mt-0 md:w-1/2 flex items-center justify-end relative z-8">
+            <!-- Interactive hero image: animated gradient background, hover + click for modal -->
+                                <div id="heroBadge" class="mt-4 mx-auto w-full max-w-sm cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-200 rounded-xl relative" role="button" tabindex="0" aria-label="Open preview" aria-expanded="false">
+                                
+                                <img id="heroImg" src="images/hero-2-img.e00536899165fc0261f3.png" alt="MobileUI" class="w-full rounded-xl relative z-10" data-caption="Appexy mobile UI preview" class="relative z-10">
+                                   
+                            </div>
+                        
+        </div>
+      
+
+        <!-- Hero image modal preview -->
+        <div id="heroModal" class="hidden modal-overlay fixed inset-0 z-50 items-center justify-center p-6" aria-hidden="true" role="dialog" aria-modal="true">
+            <div class="modal-backdrop absolute inset-0 bg-black/70"></div>
+            <div class="modal-content relative w-full h-full max-w-none mx-auto rounded-none overflow-hidden shadow-xl flex flex-col md:flex-row items-stretch">
+                <div class="modal-left relative w-full md:w-2/3 h-full bg-black flex items-center justify-center">
+                    <img id="heroModalImg" src="images/hero-2-img.e00536899165fc0261f3.png" alt="Hero preview" class="max-w-full max-h-[92vh] object-contain">
+                </div>
+                <aside class="modal-right w-full md:w-1/3 bg-white dark:bg-gray-800 p-6 flex flex-col gap-4">
+                    <button id="heroModalClose" class="self-end bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 px-3 py-2 rounded-md" aria-label="Close preview">✕</button>
+                    <h3 id="heroModalCaption" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Image preview</h3>
+                    <p id="heroModalDesc" class="text-sm text-gray-600 dark:text-gray-300">High-resolution preview of the mobile UI. Use the buttons below to download or share.</p>
+                    <!-- Zoom controls -->
+                    <div class="flex gap-2 mt-2" role="group" aria-label="Zoom controls">
+                        <button id="heroZoomOut" class="px-3 py-2 border rounded" aria-label="Zoom out">−</button>
+                        <button id="heroZoomReset" class="px-3 py-2 border rounded" aria-label="Reset zoom">Reset</button>
+                        <button id="heroZoomIn" class="px-3 py-2 border rounded" aria-label="Zoom in">+</button>
+                    </div>
+                    <div class="flex gap-3 mt-4">
+                        <a id="heroDownload" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" download>Download</a>
+                        <button id="heroShare" class="inline-flex items-center gap-2 px-4 py-2 border rounded-md">Share</button>
+                    </div>
+                    <div class="mt-auto text-xs text-gray-500 dark:text-gray-400">Press <kbd>Esc</kbd> to close. Click outside the panel to dismiss.</div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    </div>
+      <div class="hero-bg-orbit">
+                                    <div class="hero-bg-ring"></div>
+                                    <div class="hero-bg-glow"></div>
+                                  </div>
+    </section>
+
+    <section class="bg-white dark:bg-gray-950 py-20 px-6 md:px-20">
+
+    <div class="text-center mb-12">
+
+        <p class="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wide">Our Features</p>
+        <h2 class="text-3xl md:text-4xl font-semibold text-gray-800 dark:text-white mt-2">
+        Smart Solutions For Busy People
+        </h2>
+        <p class="text-gray-500 dark:text-gray-300 mt-4 max-w-xl mx-auto">
+        Sed ut perspiciatis unde omnis iste natus error voluptatem accusantium
+        doloremque rem aperiam.
+        </p>
+    </div>
+    <div class="flex flex-col-reverse md:flex-row items-center justify-between
+    gap-10">
+    <div class="flex justify-center md:justify-start gap-6 md:w-1/2">
+    <img src="images/features-1.bc7b2e31dc2030c17a64.png" alt="App UI Dark" class="w-full md:w-64 rounded-xl">
+    </div>
+
+    <div class="md:w-1/2 space-y-6">
+    <h3 class="text-2xl font-semibold text-gray-800 dark:text-white">
+    Discover your destination
+    </h3>
+    <p class="text-gray-600 dark:text-gray-300">
+    On the other hand, we
+    denounce with righteous
+    indignation so blinded that they cannot.
+    </p>
+
+    <div class="flex items-start gap-4">
+    <span class="fa-stack fa-1x text-blue-600 p-3 rounded-full">
+    <i class="fa-solid fa-circle fa-stack-2x"></i>
+    <i class="fa-solid fa-flag fa-stack-1x fa-inverse"></i>
+    </span>
+    <p class="text-gray-700 dark:text-gray-300">
+    <span class="text-blue-600 font-semibold">The wise therefore always
+    holds</span> in us matters to this principle a selection a rejects pleasures.
+    </p>
+    </div>
+    <!-- Bullet 2 -->
+    <div class="flex items-start gap-4">
+    <span class="fa-stack fa-1x text-blue-600 p-3 rounded-full">
+    <i class="fa-solid fa-circle fa-stack-2x"></i>
+    <i class="fa-solid fa-book fa-stack-1x fa-inverse"></i>
+    </span>
+    <p class="text-gray-700 dark:text-gray-300">
+    Sed perspiciatis omnis a <span class="text-blue-600 fontsemibold">
+    natus error accusantium doloremque</span> laudantium totam rem
+    aperiam eaque ipsa quae illo inventore.
+
+    </p>
+    </div>
+    <div class="flex items-start gap-4">
+    <span class="fa-stack fa-1x text-blue-600 p-3 rounded-full">
+    <i class="fa-solid fa-circle fa-stack-2x"></i>
+    <i class="fa-solid fa-lock fa-stack-1x fa-inverse"></i>
+    </span>
+    <p class="text-gray-700 dark:text-gray-300">
+    Et si quidem rerum facilis <span class="text-blue-600 font-semibold">es
+    expedita</span> distinctio am libero tempore cum <span class="text-blue-
+    600">soluta nobis est</span>.
+    </p>
+    </div>
+    </div>
+    </div>
+    </section>
+    <section class="py-16 px-4 max-w-7xl mx-auto text-center">
+    <h3 class="text-sm uppercase text-gray-500 dark:text-gray-400">Our
+    Pricing</h3>
+    <h2 class="text-3xl font-bold mb-2">Pricing Plan</h2>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-10">
+    Sed ut perspiciatis unde omnis iste natus error voluptatem accusantium
+    doloremque rem aperiam.
+    </p>
+    <!-- Toggle -->
+    <div class="inline-flex mb-12 border rounded-full overflow-hidden
+    dark:border-gray-700">
+    <button class="px-6 py-2 bg-blue-600 text-white fontsemibold">
+    Monthly</button>
+    <button class="px-6 py-2 text-gray-700 dark:text-gray-
+    300">Yearly</button>
+    </div>
+    <!-- Cards Container -->
+        <div class="pricing-grid grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Free Plan -->
+            <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-8 shadow-sm">
+                <h3 class="text-lg font-semibold mb-2">Free</h3>
+                <div class="text-blue-600 text-3xl font-bold mb-1">$0.00 <span class="text-base font-normal text-gray-500 dark:text-gray-400">/Month</span></div>
+                <ul class="mt-6 space-y-3 text-left text-gray-700 dark:text-gray-300">
+                    <li>3 Projects</li>
+                    <li>50GB Storage</li>
+                    <li>Unlimited Contacts</li>
+                    <li>5 Domains</li>
+                    <li>Free Support <span class="text-red-500 font-bold">24/7</span></li>
+                </ul>
+                <button class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300">Choose Plan</button>
+            </div>
+
+            <!-- Standard Plan (Popular) -->
+            <div class="relative bg-white dark:bg-gray-800 rounded-xl p-8 shadow-md ring-1 ring-transparent md:ring-0 md:hover:shadow-lg transform md:translate-y-0 md:group">
+                <div class="absolute -top-3 right-4 bg-pink-600 text-white text-xs px-2 py-1 rounded-full">Most Popular</div>
+                <h3 class="text-lg font-semibold mb-2">Standard</h3>
+                <div class="text-blue-600 text-3xl font-bold mb-1">$29.00 <span class="text-base font-normal text-gray-500 dark:text-gray-400">/Month</span></div>
+                <ul class="mt-6 space-y-3 text-left text-gray-700 dark:text-gray-300">
+                    <li>10 Projects</li>
+                    <li>1TB Storage</li>
+                    <li>Unlimited Contacts</li>
+                    <li>12 Domains</li>
+                    <li>Free Support <span class="text-red-500 font-bold">24/7</span></li>
+                </ul>
+                <button class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300">Choose Plan</button>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-8 shadow-sm">
+                <h3 class="text-lg font-semibold mb-2">Enterprise</h3>
+                <div class="text-blue-600 text-3xl font-bold mb-1">$49.00 <span class="text-base font-normal text-gray-500 dark:text-gray-400">/Month</span></div>
+                <ul class="mt-6 space-y-3 text-left text-gray-700 dark:text-gray-300">
+                    <li>20 Projects</li>
+                    <li>2.5TB Storage</li>
+                    <li>Unlimited Contacts</li>
+                    <li>18 Domains</li>
+                    <li>Free Support <span class="text-red-500 font-bold">24/7</span></li>
+                </ul>
+                <button class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300">Choose Plan</button>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="max-w-7xl mx-auto py-16 px-6">
+    <div class="text-center mb-10">
+    <h3 class="text-sm uppercase text-gray-500 dark:text-gray-400">Our <span
+    class="font-bold">Contact Us</span></h3>
+    <h2 class="text-3xl font-bold">Get in Touch</h2>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
+    Sed ut perspiciatis unde omnis iste natus error voluptatem accusantium
+    doloremque rem aperiam.
+    </p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+    <!-- Left Side: Contact Info -->
+    <div>
+    <div class="flex items-center mb-6">
+    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png"
+    alt="Bot Icon" class="w-10 h-10 mr-3">
+    <h3 class="text-2xl font-semibold">Say Hello!</h3>
+    </div>
+    <!-- Email -->
+    <div class="mb-6">
+    <div class="flex items-center text-blue-600 mb-1">
+    <i class="fas fa-envelope mr-2"></i>
+    <span class="font-semibold">Email</span>
+    </div>
+    <p class="text-sm ml-6">wexy1@gmail.com</p>
+    <p class="text-sm ml-6">wexy2@gmail.com</p>
+
+    </div>
+    <!-- Phone -->
+    <div class="mb-6">
+    <div class="flex items-center text-blue-600 mb-1">
+    <i class="fas fa-phone-alt mr-2"></i>
+    <span class="font-semibold">Phone</span>
+    </div>
+    <p class="text-sm ml-6">(+01) 1234 5678 00</p>
+    <p class="text-sm ml-6">(+01) 1234 5678 90</p>
+    </div>
+    <!-- Address -->
+    <div class="mb-6">
+    <div class="flex items-center text-blue-600 mb-1">
+    <i class="fas fa-map-marker-alt mr-2"></i>
+    <span class="font-semibold">Address</span>
+    </div>
+    <p class="text-sm ml-6"><span class="font-medium text-blue-500">New
+    York Office</span><br>
+    331 Maple Street, Monroe Avenue, CA 90017</p>
+    <p class="text-sm ml-6 mt-2"><span class="font-medium text-blue-
+    500">Anguilla Office</span><br>
+    2118 Bird Spring, Creek Road, TX 77388</p>
+    </div>
+    </div>
+        <!-- Right Side: Form -->
+        <form id="contactForm" class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md" role="form" aria-label="Contact form" novalidate>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <label for="firstName" class="sr-only">First name</label>
+                <input id="firstName" name="firstName" type="text" placeholder="First name" required class="w-full px-4 py-2 border rounded-md bg-transparent dark:bg-gray-900 dark:border-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400" />
+
+                <label for="lastName" class="sr-only">Last name</label>
+                <input id="lastName" name="lastName" type="text" placeholder="Last name" required class="w-full px-4 py-2 border rounded-md bg-transparent dark:bg-gray-900 dark:border-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <label for="email" class="sr-only">Email</label>
+                <input id="email" name="email" type="email" placeholder="Your email" required class="w-full px-4 py-2 border rounded-md bg-transparent dark:bg-gray-900 dark:border-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400" />
+
+                <label for="phone" class="sr-only">Phone</label>
+                <input id="phone" name="phone" type="tel" placeholder="Phone number" required class="w-full px-4 py-2 border rounded-md bg-transparent dark:bg-gray-900 dark:border-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400" />
+            </div>
+
+            <div class="mb-4">
+                <label for="subject" class="sr-only">Subject</label>
+                <input id="subject" name="subject" type="text" placeholder="Subject" required class="w-full px-4 py-2 border rounded-md bg-transparent dark:bg-gray-900 dark:border-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400" />
+            </div>
+
+            <div class="mb-6">
+                <label for="message" class="sr-only">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Your message" required
+                    class="w-full px-4 py-2 border rounded-md bg-transparent dark:bg-gray-900 dark:border-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400"></textarea>
+            </div>
+
+            <button id="contactSubmit" type="submit" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-semibold px-6 py-2 rounded-md shadow transition flex items-center justify-center" aria-label="Send message">
+                SEND MESSAGE <i class="fas fa-paper-plane ml-2" aria-hidden="true"></i>
+            </button>
+            <div id="contactStatus" role="status" aria-live="polite" class="mt-3 text-sm hidden"></div>
+        </form>
+    </div>
+    </section>
+    <footer class="bg-gray-800 dark:bg-gray-900 text-gray-300 dark:text-gray-400 py-12">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-5 gap-10 text-sm">
+<!-- Branding & Contact -->
+<div>
+<h2 class="text-white text-xl font-bold mb-3 flex items-center">
+<i class="fas fa-window-restore mr-2"></i> WEXY
+</h2>
+<p class="mb-1">WEXY@gmail.com</p>
+<p class="mb-3">+2012-345-6789</p>
+<h3 class="text-white font-semibold mb-2">Follow Us</h3>
+<div class="flex space-x-3">
+<a href="#" class="text-gray-300 hover:text-white"><i class="fab fafacebook-f"></i></a>
+<a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-twitter"></i></a>
+<a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+<a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-skype"></i></a>
+</div>
+</div>
+<!-- About Us -->
+<div>
+    <h4 class="text-white font-semibold mb-3">About Us</h4>
+    <ul class="space-y-2">
+        <li><a href="#" class="hover:text-white">Support Center</a></li>
+<li><a href="#" class="hover:text-white">Customer Support</a></li>
+<li><a href="#" class="hover:text-white">About Us</a></li>
+<li><a href="#" class="hover:text-white">Copyright</a></li>
+<li><a href="#" class="hover:text-white">Popular Campaign</a></li>
+</ul>
+</div>
+<!-- Our Information -->
+<div>
+<h4 class="text-white font-semibold mb-3">Our Information</h4>
+<ul class="space-y-2">
+<li><a href="#" class="hover:text-white">Return Policy</a></li>
+<li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+<li><a href="#" class="hover:text-white">Terms & Conditions</a></li>
+<li><a href="#" class="hover:text-white">Site Map</a></li>
+<li><a href="#" class="hover:text-white">Store Hours</a></li>
+</ul>
+</div>
+<!-- My Account -->
+<div>
+    <h4 class="text-white font-semibold mb-3">My Account</h4>
+    <ul class="space-y-2">
+        <li><a href="#" class="hover:text-white">Press Inquiries</a></li>
+        <li><a href="#" class="hover:text-white">Social Media Directories</a></li>
+        <li><a href="#" class="hover:text-white">Images & B-roll</a></li>
+        <li><a href="#" class="hover:text-white">Permissions</a></li>
+        <li><a href="#" class="hover:text-white">Speaker Requests</a></li>
+    </ul>
+</div>
+
+<!-- Footer bottom row -->
+<div class="md:col-span-5 mt-8 border-t border-gray-700 pt-6 text-xs text-gray-400">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+        <div>© <span id="currentYear">2025</span> <span class="font-semibold">WEXY</span>. All rights reserved.</div>
+        <div class="mt-3 md:mt-0 space-x-4">
+            <a href="#" class="hover:text-white">Privacy</a>
+            <a href="#" class="hover:text-white">Terms</a>
+            <a href="#" class="hover:text-white">Contact</a>
+        </div>
+    </div>
+</div>
+</div>
+</footer>
+<script src="main.js"></script>
+    
+</body>
+</html>
